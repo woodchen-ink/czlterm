@@ -1,5 +1,6 @@
 # 打 v* tag 时构建 Windows 安装包与 macOS 应用(Developer ID 签名并公证的 DMG / zip), 生成 SHA256SUMS 并发布 GitHub Release。
-# SHA256SUMS 供下载后校验。
+# CZL Connect 发布源 czlterm 按别名 (windows / macos / macos_update / SHA256SUMS) 对外分发, 客户端更新、下载页与更新日志都走它;
+# Release 正文即更新日志, SHA256SUMS 在清单缺 sha256 时供下载后校验。
 name: release
 
 on:

@@ -99,7 +99,7 @@ export function AboutPanel() {
           <Button size="sm" variant="outline" onClick={() => openExternal(about.issuesUrl)}>
             <BugIcon /> {t("反馈问题")}
             </Button>
-          <Button size="sm" variant="ghost" onClick={() => openExternal(about.releasesUrl)}>
+          <Button size="sm" variant="ghost" onClick={() => openExternal(about.changelogUrl)}>
             <TagIcon /> {t("更新日志")}
             </Button>
         </div>

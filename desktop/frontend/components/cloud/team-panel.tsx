@@ -28,7 +28,7 @@ import { api, type NewInviteCode, type Org, type OrgDetail } from "@/lib/api";
 import { errorText, parseError } from "@/lib/errors";
 import { formatDate } from "@/lib/format";
 
-const DOWNLOAD_URL = "https://github.com/woodchen-ink/czlterm/releases/latest";
+const DOWNLOAD_URL = "https://connect.czl.net/download/czlterm";
 const ROLES = ["admin", "member", "viewer"] as const;
 
 /** 设置 → 团队: 建团队、凭码加入、成员与角色、邀请、退出与解散。订阅在「云同步」页。 */

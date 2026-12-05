@@ -32,7 +32,7 @@ A lightweight SSH / RDP / VNC connection manager for Windows and macOS. SSH runs
 
 ## Install
 
-Download from [Releases](https://github.com/woodchen-ink/czlterm/releases):
+Download from the [download page](https://connect.czl.net/download/czlterm) (picks the installer for your system); see the [changelog](https://connect.czl.net/changelog/czlterm) for what changed in each version:
 
 - **Windows**: `czlterm-amd64-installer.exe`, installs per user into `%LOCALAPPDATA%\CZL\czlterm`, no admin rights needed
 - **macOS**: `czlterm-darwin-universal.dmg`, universal for Intel and Apple Silicon. Signed with a Developer ID certificate and notarized by Apple; open the DMG and drag czlterm into Applications

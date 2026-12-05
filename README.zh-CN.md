@@ -30,7 +30,7 @@ Windows 与 macOS 上的轻量 SSH / RDP / VNC 连接管理器。SSH 在内置�
 
 ## 安装
 
-从 [Releases](https://github.com/woodchen-ink/czlterm/releases) 下载：
+从[下载页](https://connect.czl.net/download/czlterm)下载（自动匹配你的系统），各版本改动见[更新日志](https://connect.czl.net/changelog/czlterm)：
 
 - **Windows**：`czlterm-amd64-installer.exe`，按用户安装到 `%LOCALAPPDATA%\CZL\czlterm`，不需要管理员权限
 - **macOS**：`czlterm-darwin-universal.dmg`，Intel 和 Apple Silicon 通用。已用 Developer ID 证书签名并通过 Apple 公证，打开 DMG 把 czlterm 拖进「应用程序」即可

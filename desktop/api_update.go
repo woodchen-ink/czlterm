@@ -15,7 +15,7 @@ import (
 )
 
 // 在线更新: 启动 30 秒后与之后每 6 小时静默检查一次, 有新版本时通知界面; 安装由用户确认。
-// 安装包来自本仓库的 GitHub Releases, 下载后按 SHA256SUMS 校验才运行。
+// 版本清单与安装包来自 CZL Connect「发布下载」(发布源 czlterm), 下载后校验大小与 SHA-256 才运行。
 
 const (
 	eventUpdateAvailable = "update:available"
@@ -26,7 +26,7 @@ const (
 
 // 项目链接, 显示在「关于」页。ForumURL 为空时界面不显示论坛入口。
 const (
-	projectURL = "https://github.com/" + update.Repo
+	projectURL = "https://github.com/woodchen-ink/czlterm"
 	forumURL   = "https://www.sunai.net/t/topic/1533"
 )
 
@@ -47,21 +47,21 @@ type updateState struct {
 
 // AboutInfo 是「关于」页的数据。
 type AboutInfo struct {
-	Version     string `json:"version"`
-	ProjectURL  string `json:"projectUrl"`
-	ReleasesURL string `json:"releasesUrl"`
-	IssuesURL   string `json:"issuesUrl"`
-	ForumURL    string `json:"forumUrl"`
+	Version      string `json:"version"`
+	ProjectURL   string `json:"projectUrl"`
+	ChangelogURL string `json:"changelogUrl"`
+	IssuesURL    string `json:"issuesUrl"`
+	ForumURL     string `json:"forumUrl"`
 }
 
 // About 返回版本与项目链接。
 func (a *App) About() AboutInfo {
 	return AboutInfo{
-		Version:     version,
-		ProjectURL:  projectURL,
-		ReleasesURL: projectURL + "/releases",
-		IssuesURL:   projectURL + "/issues",
-		ForumURL:    forumURL,
+		Version:      version,
+		ProjectURL:   projectURL,
+		ChangelogURL: update.ChangelogPage,
+		IssuesURL:    projectURL + "/issues",
+		ForumURL:     forumURL,
 	}
 }
 
