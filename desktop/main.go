@@ -58,6 +58,8 @@ func main() {
 		Height:    720,
 		MinWidth:  760,
 		MinHeight: 480,
+		// Windows 不要系统标题栏: 窗口按钮由前端画在顶行里 (components/window-controls.tsx); macOS 用 TitleBarHiddenInset 保留红绿灯。
+		Frameless: runtime.GOOS == "windows",
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},

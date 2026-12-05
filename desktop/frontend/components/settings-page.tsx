@@ -113,7 +113,8 @@ export function SettingsPage({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
+      {/* 顶行兼作窗口标题栏: 与主界面顶行同高, 空白处可拖动, 两端让出窗口按钮。 */}
+      <div data-window-drag className="flex h-9 shrink-0 items-center gap-2 border-b pr-[calc(var(--window-inset-right)+0.75rem)] pl-[calc(var(--window-inset-left)+0.375rem)]">
         <Button variant="ghost" size="sm" onClick={onClose}>
           <ArrowLeftIcon /> {t("返回")}
           </Button>
@@ -140,7 +141,7 @@ export function SettingsPage({
 
         <div className="czl-scroll min-w-0 flex-1 overflow-y-auto">
           {tab === "general" ? (
-            <div className="mx-auto flex max-w-2xl flex-col gap-5 p-6">
+            <div className="flex max-w-2xl flex-col gap-5 p-6">
               <Field label={t("语言 / Language")} hint={t("立即生效，仅保存在本机")}>
                 <Select value={language} onValueChange={(value) => setLanguage(normalizeLanguage(value))}>
                   <SelectTrigger className="w-full" aria-label={t("语言 / Language")}><SelectValue /></SelectTrigger>
@@ -168,19 +169,19 @@ export function SettingsPage({
               )}
             </div>
           ) : tab === "account" ? (
-            <div className="mx-auto max-w-2xl p-6">
+            <div className="max-w-2xl p-6">
               <AccountPanel onOpenSync={() => setTab("sync")} onOpenTeams={() => setTab("teams")} />
             </div>
           ) : tab === "sync" ? (
-            <div className="mx-auto max-w-3xl p-6">
+            <div className="max-w-3xl p-6">
               <SyncPanel onOpenTeams={() => setTab("teams")} />
             </div>
           ) : tab === "teams" ? (
-            <div className="mx-auto max-w-2xl p-6">
+            <div className="max-w-2xl p-6">
               <TeamPanel onOpenAccount={() => setTab("account")} onOpenSync={() => setTab("sync")} />
             </div>
           ) : tab === "credentials" ? (
-            <div className="mx-auto max-w-2xl p-6">
+            <div className="max-w-2xl p-6">
               <CredentialsPanel />
             </div>
           ) : !view || !form ? (
@@ -188,7 +189,7 @@ export function SettingsPage({
               <Loader2Icon className="animate-spin" />
             </div>
           ) : (
-            <div className="mx-auto max-w-2xl space-y-5 p-6">
+            <div className="max-w-2xl space-y-5 p-6">
               {tab === "apps" && (
                 <>
                   <Field label={t("终端")} hint={t("SSH 连接在这里打开")}>

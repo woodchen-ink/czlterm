@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 import { useLanguage } from "@/components/language-provider";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpCircleIcon, PlusIcon, SearchIcon, ShieldAlertIcon } from "lucide-react";
+import { ArrowUpCircleIcon, Loader2Icon, PlusIcon, SearchIcon, ShieldAlertIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { CloudProvider, useCloud } from "@/components/cloud/cloud-provider";
@@ -49,6 +49,7 @@ import {
 } from "@/lib/api";
 import { errorText } from "@/lib/errors";
 import { vaultNote } from "@/lib/vault-note";
+import { useUpdateInstaller } from "@/lib/use-update";
 import { cn } from "@/lib/utils";
 
 export function AppShell() {
@@ -84,6 +85,7 @@ function Shell() {
   const [scripts, setScripts] = useState<ScriptList | null>(null);
   const [scriptsOpen, setScriptsOpen] = useState(false);
   const [update, setUpdate] = useState<UpdateInfo | null>(null);
+  const updater = useUpdateInstaller();
   const [removing, setRemoving] = useState<ConnectionView | null>(null);
   // 坏文件告警只在内容变化时提示一次, 不随每次刷新重复弹出。
   const lastWarnings = useRef("");
@@ -129,7 +131,7 @@ function Shell() {
       .GetPendingUpdate()
       .then((u) => u?.available && setUpdate(u))
       .catch(() => {});
-    const offUpdate = onEvent<UpdateInfo>(Events.updateAvailable, setUpdate);
+    const offUpdate = onEvent<UpdateInfo>(Events.updateAvailable, (u) => u?.available && setUpdate(u));
     const offEdit = onEvent<EditStatus>(Events.editStatus, (s) => {
       if (s.error) toast.error(t("{0} 上传失败: {1}", s.remote, errorText(s.error)));
       else toast.success(t("已保存到服务器: {0}", s.remote));
@@ -158,6 +160,19 @@ function Shell() {
   useEffect(() => {
     queueMicrotask(() => void reload());
   }, [vaultStatus?.status, reload]);
+
+  // 发现新版本时提醒一次 (每个版本只提醒一次); 提醒消失后侧栏底部的「更新」按钮一直在。
+  const notifiedVersion = useRef("");
+  const installUpdate = updater.install;
+  useEffect(() => {
+    const v = update?.release?.version;
+    if (!v || notifiedVersion.current === v) return;
+    notifiedVersion.current = v;
+    toast.info(t("新版本 {0} 可用", v), {
+      duration: 10000,
+      action: { label: t("更新"), onClick: () => void installUpdate() },
+    });
+  }, [update, installUpdate]);
 
   const items = useMemo(() => list?.items ?? [], [list]);
   const selected = items.find((c) => c.id === selectedId) ?? null;
@@ -315,7 +330,8 @@ function Shell() {
       {page}
       <div className={cn("flex h-full", page && "hidden")}>
         <aside className="bg-sidebar text-sidebar-foreground flex w-72 shrink-0 flex-col border-r">
-          <div className="flex shrink-0 items-center gap-1 px-1.5 pt-1.5">
+          {/* 侧栏顶行兼作窗口标题栏: 与右侧标签栏同高, 空白处可拖动窗口, macOS 让出红绿灯。 */}
+          <div data-window-drag className="flex h-9 shrink-0 items-center gap-1 pr-1.5 pl-[calc(var(--window-inset-left)+0.375rem)]">
             <SpaceSwitcher onManage={openSettings} />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -369,11 +385,18 @@ function Shell() {
           {update?.release && (
             <button
               type="button"
-              className="bg-accent text-accent-foreground mx-2 mb-1 flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs"
-              onClick={() => openSettings("about")}
+              className="bg-accent text-accent-foreground mx-2 mb-1 flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs disabled:opacity-70"
+              disabled={updater.installing}
+              onClick={() => void updater.install()}
             >
-              <ArrowUpCircleIcon className="size-4 shrink-0" />
-              <span className="truncate">{t("新版本 {0} 可用, 点击更新", update.release.version)}</span>
+              {updater.installing ? <Loader2Icon className="size-4 shrink-0 animate-spin" /> : <ArrowUpCircleIcon className="size-4 shrink-0" />}
+              <span className="truncate">
+                {updater.installing
+                  ? updater.percent !== null
+                    ? t("下载中 {0}%", updater.percent)
+                    : t("正在准备更新")
+                  : t("更新到 {0}", update.release.version)}
+              </span>
             </button>
           )}
           <StatusBar onScripts={() => setScriptsOpen(true)} onSettings={() => openSettings("general")} onAccount={openSettings} />

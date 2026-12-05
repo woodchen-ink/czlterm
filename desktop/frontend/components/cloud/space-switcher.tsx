@@ -35,24 +35,19 @@ export function SpaceSwitcher({ onManage }: { onManage: (tab: "account" | "teams
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="hover:bg-sidebar-accent/60 flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1 text-left"
+          className="hover:bg-sidebar-accent/60 flex h-7 min-w-0 flex-1 items-center gap-2 rounded-md px-2 text-left"
           aria-label={t("切换空间")}
+          title={st?.text ?? t("只在这台电脑上, 不同步")}
         >
+          {/* 侧栏顶行兼作窗口标题栏, 与右侧标签栏同高, 这里只放一行: 同步正常只亮状态点, 异常时把原因写出来。 */}
           <SpaceIcon s={current} className="text-muted-foreground" />
-          <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1.5 truncate text-sm font-medium">
-              <span className="truncate">{spaceLabel(current)}</span>
-              {current.readOnly && <LockIcon className="text-muted-foreground size-3 shrink-0" />}
-            </span>
-            <span className="text-muted-foreground flex items-center gap-1.5 truncate text-xs">
-              {st ? (
-                <>
-                  <StatusDot tone={st.tone} /> <span className="truncate">{st.text}</span>
-                </>
-              ) : (
-                t("只在这台电脑上, 不同步")
-              )}
-            </span>
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 text-sm font-medium">
+            <span className="truncate">{spaceLabel(current)}</span>
+            {current.readOnly && <LockIcon className="text-muted-foreground size-3 shrink-0" />}
+            {st && <StatusDot tone={st.tone} />}
+            {st && st.tone !== "ok" && st.tone !== "idle" && (
+              <span className="text-muted-foreground truncate text-xs font-normal">{st.text}</span>
+            )}
           </span>
           <ChevronsUpDownIcon className="text-muted-foreground size-3.5 shrink-0" />
         </button>

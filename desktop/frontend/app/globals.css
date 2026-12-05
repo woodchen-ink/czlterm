@@ -181,9 +181,79 @@
   }
 }
 
-/* macOS 标题条: 窗口用 TitleBarHiddenInset, 红绿灯直接画在网页上, 这里留出一条高 36px 的位置。
-   不用 hidden 工具类: 工具类层级更高, html.mac 下没法再改回 flex。 */
+/* 窗口没有系统标题栏, 顶行兼作标题栏 (见 components/window-controls.tsx)。
+   顶行左右按 --window-inset-left / --window-inset-right 加内边距, 让出窗口按钮的位置: macOS 红绿灯在左, Windows 自绘按钮在右。
+   网页预览 (无 data-app-shell) 两者都是 0。 */
+:root {
+  --window-row-height: 2.25rem;
+  --window-button-width: 2.75rem;
+  --window-inset-left: 0px;
+  --window-inset-right: 0px;
+}
+html.mac[data-app-shell]:not(.window-fullscreen) {
+  --window-inset-left: 4.5rem;
+}
+html.win[data-app-shell] {
+  --window-inset-right: calc(var(--window-button-width) * 3);
+}
+
 @layer components {
-  .mac-titlebar { display: none; }
-  html.mac .mac-titlebar { display: flex; }
+  /* 可拖动的顶行; 自定义属性会继承, 行里能点的元素要显式改回 no-drag, 否则按下就开始拖窗口。 */
+  [data-window-drag] {
+    --wails-draggable: drag;
+  }
+  [data-window-drag] :is(button, a, input, select, textarea, [role="button"], [role="tab"], [role="menuitem"], [data-no-drag]) {
+    --wails-draggable: no-drag;
+  }
+
+  /* Windows 窗口按钮: 透明底、与顶行同高, 叠在顶行右端, 看上去就是这一行的一部分;
+     只有关闭悬停用危险色。 */
+  .window-controls {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    /* 让出顶行的 1px 下边框: 悬停底色停在边框上方, 边框从行里一直延伸到窗口右缘。 */
+    height: calc(var(--window-row-height) - 1px);
+    --wails-draggable: no-drag;
+  }
+  .window-controls button {
+    display: flex;
+    width: var(--window-button-width);
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-foreground);
+    outline: none;
+    transition: background-color var(--duration-fast, 100ms), color var(--duration-fast, 100ms);
+  }
+  /* 与标签栏图标同尺寸、同描边。 */
+  .window-controls button svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  /* 悬停与行里的幽灵按钮 (新建、返回) 一致: --muted 底, 暗色半透明; 本项目 --accent 是深蓝, 不用。 */
+  .window-controls button:hover,
+  .window-controls button:focus-visible {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  html.dark .window-controls button:hover,
+  html.dark .window-controls button:focus-visible {
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+  .window-controls-dark button {
+    color: #aab0bb;
+  }
+  html .window-controls.window-controls-dark button:hover,
+  html .window-controls.window-controls-dark button:focus-visible {
+    background: rgb(255 255 255 / 0.1);
+    color: white;
+  }
+  html .window-controls button.window-close:hover,
+  html .window-controls button.window-close:focus-visible {
+    background: var(--destructive);
+    color: white;
+  }
 }

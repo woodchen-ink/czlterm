@@ -1,6 +1,6 @@
 "use client";
 
-import { t } from "@/lib/i18n";
+import { getLocale, t } from "@/lib/i18n";
 import { useLanguage } from "@/components/language-provider";
 
 import { useEffect, useState } from "react";
@@ -8,9 +8,10 @@ import { BugIcon, DownloadIcon, Loader2Icon, MessageCircleIcon, RefreshCwIcon, S
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { api, Events, onEvent, openExternal, type AboutInfo, type UpdateInfo } from "@/lib/api";
+import { api, openExternal, type AboutInfo, type UpdateInfo } from "@/lib/api";
 import { errorText } from "@/lib/errors";
 import { formatBytes } from "@/lib/format";
+import { useUpdateInstaller } from "@/lib/use-update";
 
 /** 关于: 版本与在线更新, 以及开源项目的推广入口。 */
 export function AboutPanel() {
@@ -18,8 +19,7 @@ export function AboutPanel() {
   const [about, setAbout] = useState<AboutInfo | null>(null);
   const [info, setInfo] = useState<UpdateInfo | null>(null);
   const [checking, setChecking] = useState(false);
-  const [installing, setInstalling] = useState(false);
-  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const { installing, percent, install } = useUpdateInstaller();
 
   useEffect(() => {
     api.About().then(setAbout).catch(() => {});
@@ -27,7 +27,6 @@ export function AboutPanel() {
       .GetPendingUpdate()
       .then((p) => p && setInfo(p))
       .catch(() => {});
-    return onEvent<{ done: number; total: number }>(Events.updateProgress, setProgress);
   }, []);
 
   async function check() {
@@ -40,18 +39,6 @@ export function AboutPanel() {
       toast.error(errorText(e));
     } finally {
       setChecking(false);
-    }
-  }
-
-  async function install() {
-    setInstalling(true);
-    try {
-      await api.InstallUpdate();
-      toast.success(t("正在安装, 完成后自动重新打开"));
-    } catch (e) {
-      toast.error(errorText(e));
-      setInstalling(false);
-      setProgress(null);
     }
   }
 
@@ -72,9 +59,9 @@ export function AboutPanel() {
           </div>
         </div>
         {rel ? (
-          <Button onClick={install} disabled={installing}>
+          <Button onClick={() => void install()} disabled={installing}>
             {installing ? <Loader2Icon className="animate-spin" /> : <DownloadIcon />}
-            {installing && progress?.total ? t("下载中 {0}%", Math.round((progress.done / progress.total) * 100)) : t("更新到 {0}", rel.version)}
+            {percent !== null ? t("下载中 {0}%", percent) : t("更新到 {0}", rel.version)}
           </Button>
         ) : (
           <Button variant="outline" onClick={check} disabled={checking}>
@@ -98,7 +85,7 @@ export function AboutPanel() {
         <p className="text-sm font-medium">{t("czlterm 是开源项目")}
         </p>
         <p className="text-muted-foreground text-sm">
-          {t("轻量的 SSH / RDP / VNC 连接管理, 凭据直接取自 Vaultwarden, 内置 MCP。代码完全公开, 欢迎使用、反馈与贡献。 如果它帮到了你, 去 GitHub 点个 Star, 或者推荐给身边同样在管服务器的朋友, 这是对项目最大的支持。")}
+          {t("轻量的 SSH / RDP / VNC 连接管理, 凭据加密保存并可跨电脑同步, 也能直接取自 Vaultwarden, 内置 MCP。代码完全公开, 欢迎使用、反馈与贡献。 如果它帮到了你, 去 GitHub 点个 Star, 或者推荐给身边同样在管服务器的朋友, 这是对项目最大的支持。")}
           </p>
         <div className="flex flex-wrap gap-2">
           <Button size="sm" onClick={() => openExternal(about.projectUrl)}>
@@ -117,6 +104,27 @@ export function AboutPanel() {
             </Button>
         </div>
       </div>
+
+      <LegalLinks />
+    </div>
+  );
+}
+
+/** 服务条款、隐私政策与联系方式统一用官网页面, 按界面语言选中英文版, 在系统浏览器里打开。 */
+function LegalLinks() {
+  const lang = getLocale() === "en" ? "en" : "cn";
+  const links = [
+    { label: t("服务条款"), url: `https://www.czl.net/${lang}/tos/` },
+    { label: t("隐私政策"), url: `https://www.czl.net/${lang}/privacy/` },
+    { label: t("联系我们"), url: `https://www.czl.net/${lang}/contact/` },
+  ];
+  return (
+    <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+      {links.map((l) => (
+        <button key={l.url} type="button" className="hover:text-foreground hover:underline" onClick={() => openExternal(l.url)}>
+          {l.label}
+        </button>
+      ))}
     </div>
   );
 }

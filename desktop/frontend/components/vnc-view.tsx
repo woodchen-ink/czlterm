@@ -54,6 +54,7 @@ export function VNCView({
   onConnectedChange,
   onCredentials,
   actions,
+  windowBar = false,
 }: {
   sessionId: string;
   title: string;
@@ -65,6 +66,8 @@ export function VNCView({
   onCredentials?: (credentials: VNCCredentials) => void;
   /** 工具栏末尾的按钮, 主窗口放「弹出」, 独立窗口放「全屏」。 */
   actions?: React.ReactNode;
+  /** 独立窗口里工具栏就是窗口顶行: 加高到顶行高度、空白处拖动窗口、两端让出窗口按钮。 */
+  windowBar?: boolean;
 }) {
   const screen = useRef<HTMLDivElement>(null);
   const rfbRef = useRef<RFB | null>(null);
@@ -201,7 +204,13 @@ export function VNCView({
 
   return (
     <div className="flex h-full w-full flex-col" style={{ background: TERMINAL_BACKGROUND }}>
-      <div className="flex h-8 shrink-0 items-center gap-1 border-b border-white/10 bg-[#161a20] pr-1 pl-3 text-xs text-[#c8ccd4]">
+      <div
+        data-window-drag={windowBar || undefined}
+        className={cn(
+          "flex shrink-0 items-center gap-1 border-b border-white/10 bg-[#161a20] text-xs text-[#c8ccd4]",
+          windowBar ? "h-9 pr-[calc(var(--window-inset-right)+0.25rem)] pl-[calc(var(--window-inset-left)+0.75rem)]" : "h-8 pr-1 pl-3",
+        )}
+      >
         <span
           className={cn("size-1.5 shrink-0 rounded-full", connected ? "bg-emerald-500" : "bg-white/30")}
           title={connected ? t("已连接") : t("已断开")}

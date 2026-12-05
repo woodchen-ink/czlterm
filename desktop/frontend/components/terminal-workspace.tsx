@@ -186,7 +186,6 @@ export function TerminalTabBar({ terms, detailLabel }: { terms: Terminals; detai
   useLanguage();
   const [editing, setEditing] = useState("");
   const [closing, setClosing] = useState<TerminalTab | null>(null);
-  if (terms.tabs.length === 0) return null;
 
   function requestClose(tab: TerminalTab) {
     if (tab.exited) void terms.close(tab.id);
@@ -194,64 +193,75 @@ export function TerminalTabBar({ terms, detailLabel }: { terms: Terminals; detai
   }
 
   return (
-    <div className="bg-sidebar czl-scroll flex h-9 shrink-0 items-stretch overflow-x-auto border-b">
-      <TabButton active={terms.view === DETAIL_VIEW} onClick={() => terms.setView(DETAIL_VIEW)}>
-        <LayoutListIcon className="size-3.5 shrink-0" />
-        <span className="max-w-40 truncate">{detailLabel}</span>
-      </TabButton>
-      {terms.tabs.map((tab) => (
-        <TabButton
-          key={tab.id}
-          active={terms.view === tab.id}
-          onClick={() => terms.setView(tab.id)}
-          onMiddleClick={() => requestClose(tab)}
-          onDoubleClick={() => setEditing(tab.id)}
-        >
-          {tab.kind === "vnc" ? (
-            <span title={tab.exited ? t("已断开") : t("已连接")}>
-              <MonitorIcon className={cn("size-3.5 shrink-0", tab.exited ? "text-muted-foreground/60" : "text-emerald-500")} />
-            </span>
-          ) : (
-            <span
-              className={cn("size-1.5 shrink-0 rounded-full", tab.exited ? "bg-muted-foreground/50" : "bg-emerald-500")}
-              title={tab.exited ? t("已断开") : t("已连接")}
-            />
-          )}
-          {editing === tab.id ? (
-            <input
-              autoFocus
-              defaultValue={tab.title}
-              className="bg-background w-32 rounded-sm border px-1 text-xs outline-none"
-              onClick={(e) => e.stopPropagation()}
-              onFocus={(e) => e.currentTarget.select()}
-              onBlur={(e) => {
-                setEditing("");
-                void terms.rename(tab.id, e.currentTarget.value);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") e.currentTarget.blur();
-                if (e.key === "Escape") setEditing("");
-              }}
-            />
-          ) : (
-            <span className="max-w-48 truncate" title={tab.title}>
-              {tab.title}
-            </span>
-          )}
-          <span
-            role="button"
-            tabIndex={-1}
-            aria-label={t("关闭")}
-            className="hover:bg-accent text-muted-foreground hover:text-foreground -mr-1 rounded-sm p-0.5"
-            onClick={(e) => {
-              e.stopPropagation();
-              requestClose(tab);
-            }}
-          >
-            <XIcon className="size-3" />
-          </span>
+    // 主区顶行兼作窗口标题栏: 没有终端时也在, 只有「连接详情」一个标签当页面标题; 标签后的空白可拖动窗口, 右端让出窗口按钮。
+    <div data-window-drag className="bg-sidebar flex h-9 shrink-0 border-b pr-[var(--window-inset-right)]">
+      {/* 行高只有 36px, 不显示横向滚动条 (会把标签压扁); 标签放不下时滚轮横向滚动。 */}
+      <div
+        className="flex min-w-0 items-stretch overflow-x-auto [scrollbar-width:none]"
+        onWheel={(e) => {
+          if (e.deltaY && !e.shiftKey) e.currentTarget.scrollLeft += e.deltaY;
+        }}
+      >
+        <TabButton active={terms.view === DETAIL_VIEW} onClick={() => terms.setView(DETAIL_VIEW)}>
+          <LayoutListIcon className="size-3.5 shrink-0" />
+          <span className="max-w-40 truncate">{detailLabel}</span>
         </TabButton>
-      ))}
+        {terms.tabs.map((tab) => (
+          <TabButton
+            key={tab.id}
+            active={terms.view === tab.id}
+            onClick={() => terms.setView(tab.id)}
+            onMiddleClick={() => requestClose(tab)}
+            onDoubleClick={() => setEditing(tab.id)}
+          >
+            {tab.kind === "vnc" ? (
+              <span title={tab.exited ? t("已断开") : t("已连接")}>
+                <MonitorIcon className={cn("size-3.5 shrink-0", tab.exited ? "text-muted-foreground/60" : "text-emerald-500")} />
+              </span>
+            ) : (
+              <span
+                className={cn("size-1.5 shrink-0 rounded-full", tab.exited ? "bg-muted-foreground/50" : "bg-emerald-500")}
+                title={tab.exited ? t("已断开") : t("已连接")}
+              />
+            )}
+            {editing === tab.id ? (
+              <input
+                autoFocus
+                defaultValue={tab.title}
+                className="bg-background w-32 rounded-sm border px-1 text-xs outline-none"
+                onClick={(e) => e.stopPropagation()}
+                onFocus={(e) => e.currentTarget.select()}
+                onBlur={(e) => {
+                  setEditing("");
+                  void terms.rename(tab.id, e.currentTarget.value);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") e.currentTarget.blur();
+                  if (e.key === "Escape") setEditing("");
+                }}
+              />
+            ) : (
+              <span className="max-w-48 truncate" title={tab.title}>
+                {tab.title}
+              </span>
+            )}
+            <span
+              role="button"
+              tabIndex={-1}
+              aria-label={t("关闭")}
+              className="hover:bg-accent text-muted-foreground hover:text-foreground -mr-1 rounded-sm p-0.5"
+              onClick={(e) => {
+                e.stopPropagation();
+                requestClose(tab);
+              }}
+            >
+              <XIcon className="size-3" />
+            </span>
+          </TabButton>
+        ))}
+      </div>
+      {/* 标签再多也留一段拖动区。 */}
+      <div className="min-w-10 flex-1" />
 
       <AlertDialog open={!!closing} onOpenChange={(o) => !o && setClosing(null)}>
         <AlertDialogContent>

@@ -36,6 +36,7 @@ export function VNCWindowPage() {
       sessionId={params.session.id}
       title={params.session.title}
       active
+      windowBar
       endpoint={() => Promise.resolve({ url: params.endpoint, token: params.token })}
       credentials={() => Promise.resolve(params.session)}
       actions={

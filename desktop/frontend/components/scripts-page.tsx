@@ -151,7 +151,8 @@ export function ScriptsPage({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
+      {/* 顶行兼作窗口标题栏: 与主界面顶行同高, 空白处可拖动, 两端让出窗口按钮。 */}
+      <div data-window-drag className="flex h-9 shrink-0 items-center gap-2 border-b pr-[calc(var(--window-inset-right)+0.75rem)] pl-[calc(var(--window-inset-left)+0.375rem)]">
         <Button variant="ghost" size="sm" onClick={() => go({ kind: "close" })}>
           <ArrowLeftIcon /> {t("返回")}
           </Button>

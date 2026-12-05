@@ -11,9 +11,9 @@ export const metadata: Metadata = {
   description: "SSH / RDP / VNC 连接管理",
 };
 
-// 赶在首帧前跟随系统深浅色并标记 macOS, 避免闪白与红绿灯压住内容。
+// 赶在首帧前跟随系统深浅色并标记平台 (mac / win), 避免闪白, 顶行首帧就给窗口按钮让好位置。
 // Wails 把 ipc.js 插在 head 最前面, 这里已能看到 WailsInvoke: 有它就是客户端, 打上 data-app-shell 收紧文字选择。
-const bootScript = `(function(){var d=document.documentElement;var m=window.matchMedia("(prefers-color-scheme: dark)");function a(){d.classList.toggle("dark",m.matches);d.style.colorScheme=m.matches?"dark":"light"}a();m.addEventListener("change",a);if(/Mac/.test(navigator.platform))d.classList.add("mac");if(window.WailsInvoke)d.setAttribute("data-app-shell","")})()`;
+const bootScript = `(function(){var d=document.documentElement;var m=window.matchMedia("(prefers-color-scheme: dark)");function a(){d.classList.toggle("dark",m.matches);d.style.colorScheme=m.matches?"dark":"light"}a();m.addEventListener("change",a);if(/Mac/.test(navigator.platform))d.classList.add("mac");else if(/Win/.test(navigator.platform))d.classList.add("win");if(window.WailsInvoke)d.setAttribute("data-app-shell","")})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -25,16 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="h-full overflow-hidden">
         <LanguageProvider>
           <TooltipProvider delayDuration={300}>
-            <div className="flex h-full flex-col">
-              {/* 仅 macOS 显示: 给红绿灯让位, 同时作为拖动窗口的把手。 */}
-              <div
-                className="mac-titlebar bg-sidebar border-border text-muted-foreground h-9 shrink-0 items-center justify-center border-b text-xs font-medium select-none"
-                style={{ "--wails-draggable": "drag" } as React.CSSProperties}
-              >
-                czlterm
-              </div>
-              <div className="min-h-0 flex-1">{children}</div>
-            </div>
+            {children}
             <Toaster position="bottom-right" />
           </TooltipProvider>
         </LanguageProvider>
