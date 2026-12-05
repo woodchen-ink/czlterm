@@ -217,7 +217,7 @@ export function SyncPanel({ onOpenTeams }: { onOpenTeams: () => void }) {
       ) : keyStatus === "not_enrolled" ? (
         <div className="bg-card space-y-3 rounded-xl border p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="bg-brand-soft text-brand-strong flex size-9 shrink-0 items-center justify-center rounded-lg">
+            <div className="bg-secondary text-foreground-muted flex size-9 shrink-0 items-center justify-center rounded-lg">
               <ShieldCheckIcon className="size-5" />
             </div>
             <div className="min-w-0 flex-1">

@@ -110,7 +110,7 @@ function AddressList({ label, addrs }: { label: string; addrs?: string[] | null 
           type="button"
           onClick={() => copy(addr)}
           title={t("复制 {0}", addr)}
-          className="hover:bg-muted group inline-flex max-w-full items-center gap-1 rounded px-1 font-mono text-xs"
+          className="hover:bg-accent group inline-flex max-w-full items-center gap-1 rounded px-1 font-mono text-xs"
         >
           <span className="truncate">{addr}</span>
           <CopyIcon className="text-muted-foreground size-3 shrink-0 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
@@ -140,7 +140,7 @@ function Meter({ label, used, total }: { label: string; used: number; total: num
       {total > 0 && used > 0 && (
         <>
           <div className="bg-muted mt-1.5 h-1.5 overflow-hidden rounded-full">
-            <div className={pct >= 90 ? "bg-destructive h-full" : "bg-accent h-full"} style={{ width: `${pct}%` }} />
+            <div className={pct >= 90 ? "bg-destructive h-full" : "bg-brand h-full"} style={{ width: `${pct}%` }} />
           </div>
           <p className="text-muted-foreground mt-1 text-xs tabular-nums">
             {t("已用 {0} · {1}%", formatBytes(used), pct)}

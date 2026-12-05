@@ -62,7 +62,7 @@ export function RecoveryCodeDialog({ code, onDone }: { code: string; onDone: () 
       >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ShieldCheckIcon className="size-4 text-emerald-600" /> {t("保存你的恢复码")}
+            <ShieldCheckIcon className="text-success size-4" /> {t("保存你的恢复码")}
           </DialogTitle>
           <DialogDescription>
             {t("云同步是端到端加密的: 只有你的设备能解开数据, CZL 也看不到。换电脑时需要恢复码 (或一台已登录的设备) 才能解锁。")}

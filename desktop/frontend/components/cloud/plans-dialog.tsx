@@ -126,7 +126,7 @@ export function PlansDialog({
                     onClick={() => setPlan(p.code)}
                     className={cn(
                       "rounded-lg border p-3 text-left transition-colors",
-                      active ? "border-brand bg-brand-soft ring-brand/40 ring-1" : "hover:bg-accent/40",
+                      active ? "border-brand bg-brand-soft ring-brand/40 ring-1" : "hover:bg-accent",
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -380,7 +380,7 @@ export function AddOnDialog({
                     }}
                     className={cn(
                       "rounded-lg border p-3 text-left transition-colors disabled:opacity-50",
-                      active ? "border-brand bg-brand-soft ring-brand/40 ring-1" : "hover:bg-accent/40",
+                      active ? "border-brand bg-brand-soft ring-brand/40 ring-1" : "hover:bg-accent",
                     )}
                   >
                     <p className={cn("font-medium", active && "text-brand-strong")}>{a.name}</p>

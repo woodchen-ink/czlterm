@@ -8,12 +8,23 @@
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
   --color-brand-strong: var(--brand-strong);
+  --color-link: var(--link);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
   --color-warning: var(--warning);
-  --color-brand-from: var(--brand-from);
-  --color-brand-to: var(--brand-to);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-border: var(--info-border);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-border: var(--destructive-border);
+  --color-background-subtle: var(--background-subtle);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
   /* CZL 默认字体栈, 只用设备本地字体; 写字面值, 不能 var() 自引用 (会让整页退回衬线体)。 */
   --font-sans: -apple-system, "Noto Sans SC", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace;
@@ -26,6 +37,9 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-chart-8: var(--chart-8);
+  --color-chart-7: var(--chart-7);
+  --color-chart-6: var(--chart-6);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -57,90 +71,112 @@
 }
 
 :root {
-  /* CZL 冷感中性色板, 与 CZL 其它桌面端一致。组件中禁止硬编码颜色, 一律用这些 token。 */
-  --background: #F6F7F8;
-  --foreground: #10131A;
-  --card: #FCFCFD;
-  --card-foreground: #10131A;
-  --popover: #FCFCFD;
-  --popover-foreground: #10131A;
-  --primary: #1B2152;
-  --primary-foreground: #F6F7F8;
-  --secondary: #E9EEF5;
-  --secondary-foreground: #2A313A;
-  --muted: #D9E1EC;
-  --muted-foreground: #687280;
-  --accent: #4B669A;
-  --accent-foreground: #F6F7F8;
-  --destructive: #9D6877;
-  --border: #D5DCE5;
-  --input: #D5DCE5;
-  --ring: #4B669A;
-  /* chart-1/2 为中性层级, 3=成功 4=喜爱 5=高亮底 (仅作背景标记, 禁止当文字色) */
-  --chart-1: #4B669A;
-  --chart-2: #687280;
-  --chart-3: #5E7E80;
-  --chart-4: #756B80;
-  --chart-5: #D9E6F5;
-  /* 品牌渐变, 仅用于 logo / 核心标题 / 激活指示条, 禁止大面积铺 */
-  --brand-from: #1D2088;
-  --brand-to: #2EA7E0;
-  /* 品牌三件套: brand 只做指示 (ring、进度、状态点), brand-soft + brand-strong 是导航当前项与选中行 */
+  /* 按 czl-skill 颜色规范 (frontend-design/1-color.md §1.6): 中性为底、近黑主操作、品牌三件套只标状态。
+     组件中禁止硬编码颜色, 一律用这些 token。 */
+  --background-subtle: #ECEEF1;
+  --background: #F4F5F7;
+  --foreground: #0A0A0A;
+  --foreground-muted: #525252;
+  --foreground-subtle: #7A7A7A;
+  --card: #FFFFFF;
+  --card-foreground: #0A0A0A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0A0A0A;
+  --primary: #0A0A0A;
+  --primary-foreground: #FAFAFA;
+  --secondary: #EEF0F2;
+  --secondary-foreground: #0A0A0A;
+  --muted: #F5F6F8;
+  --muted-foreground: #525252;
+  /* hover 底: 前景色 7% 透明, 叠在任何表面上都可见; 不是品牌色也不是选中色。 */
+  --accent: rgb(10 10 10 / 0.07);
+  --accent-foreground: #0A0A0A;
+  --border: #E2E4E8;
+  --input: #E2E4E8;
+  --ring: rgb(46 167 224 / 0.6);
+  --link: #2563EB;
+  --destructive: #DC2626;
+  --destructive-soft: #FEF2F2;
+  --destructive-border: #FECACA;
+  --success: #16A34A;
+  --success-soft: #F0FDF4;
+  --success-border: #BBF7D0;
+  --warning: #D97706;
+  --warning-soft: #FFFBEB;
+  --warning-border: #FDE68A;
+  --info: #2563EB;
+  --info-soft: #EFF6FF;
+  --info-border: #BFDBFE;
+  /* 品牌三件套: brand 只做指示 (ring、进度), brand-soft + brand-strong 是导航当前项与选中行。 */
   --brand: #2EA7E0;
-  --brand-soft: #E3F2FB;
-  --brand-strong: #0F5F86;
-  --success: #3F8F5E;
-  --warning: #B07A1E;
+  --brand-soft: #DCEFFA;
+  --brand-strong: #09669A;
+  /* 图表只用 1~6, 7~8 只给身份与分类标识。 */
+  --chart-1: #3975E0;
+  --chart-2: #4CAF33;
+  --chart-3: #F58D31;
+  --chart-4: #7256D4;
+  --chart-5: #E3496F;
+  --chart-6: #ECB333;
+  --chart-7: #1AA391;
+  --chart-8: #C24BC9;
   --radius: 0.5rem;
-  --sidebar: #E7ECF2;
-  --sidebar-foreground: #2A313A;
-  --sidebar-primary: #1B2152;
-  --sidebar-primary-foreground: #F6F7F8;
-  --sidebar-accent: #D9E1EC;
-  --sidebar-accent-foreground: #10131A;
-  --sidebar-border: #D5DCE5;
-  --sidebar-ring: #4B669A;
+  /* 侧栏是下沉面, hover 与选中沿用全局口径 (选中在组件里覆盖为品牌浅底)。 */
+  --sidebar: var(--background-subtle);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 .dark {
-  --background: #10141C;
-  --foreground: #EEF3F8;
-  --card: #171C25;
-  --card-foreground: #EEF3F8;
-  --popover: #171C25;
-  --popover-foreground: #EEF3F8;
-  --primary: #2A367A;
-  --primary-foreground: #EEF3F8;
-  --secondary: #1D2430;
-  --secondary-foreground: #D5DCE5;
-  --muted: #253042;
-  --muted-foreground: #95A0AE;
-  --accent: #7B90BF;
-  --accent-foreground: #10141C;
-  --destructive: #C08998;
-  --border: #253042;
-  --input: #253042;
-  --ring: #7B90BF;
-  --chart-1: #7B90BF;
-  --chart-2: #95A0AE;
-  --chart-3: #7E9FA1;
-  --chart-4: #908095;
-  --chart-5: #2B3B57;
-  --brand-from: #1D2088;
-  --brand-to: #2EA7E0;
-  --brand: #2EA7E0;
-  --brand-soft: #14324A;
-  --brand-strong: #8FD3F5;
-  --success: #6DBE8C;
-  --warning: #E0AE55;
-  --sidebar: #171C25;
-  --sidebar-foreground: #D5DCE5;
-  --sidebar-primary: #2A367A;
-  --sidebar-primary-foreground: #EEF3F8;
-  --sidebar-accent: #253042;
-  --sidebar-accent-foreground: #EEF3F8;
-  --sidebar-border: #253042;
-  --sidebar-ring: #7B90BF;
+  --background-subtle: #101011;
+  --background: #161617;
+  --foreground: #EDEDED;
+  --foreground-muted: #A1A1A1;
+  --foreground-subtle: #7E7E82;
+  --card: #1F1F21;
+  --card-foreground: #EDEDED;
+  --popover: #2A2A2D;
+  --popover-foreground: #EDEDED;
+  --primary: #FAFAFA;
+  --primary-foreground: #0A0A0A;
+  --secondary: #29292C;
+  --secondary-foreground: #EDEDED;
+  --muted: #272729;
+  --muted-foreground: #A1A1A1;
+  --accent: rgb(255 255 255 / 0.08);
+  --accent-foreground: #EDEDED;
+  --border: #303035;
+  --input: #303035;
+  --ring: rgb(79 184 232 / 0.6);
+  --link: #60A5FA;
+  --destructive: #F87171;
+  --destructive-soft: #450A0A;
+  --destructive-border: #7F1D1D;
+  --success: #4ADE80;
+  --success-soft: #052E16;
+  --success-border: #14532D;
+  --warning: #FBBF24;
+  --warning-soft: #451A03;
+  --warning-border: #78350F;
+  --info: #60A5FA;
+  --info-soft: #172554;
+  --info-border: #1E3A8A;
+  --brand: #4FB8E8;
+  --brand-soft: #12344A;
+  --brand-strong: #6CC4EE;
+  --chart-1: #659CFE;
+  --chart-2: #73C660;
+  --chart-3: #FFA458;
+  --chart-4: #917EED;
+  --chart-5: #F9738D;
+  --chart-6: #FCC85F;
+  --chart-7: #3CC7B3;
+  --chart-8: #DB74E0;
 }
 
 @layer base {
@@ -233,26 +269,22 @@ html.win[data-app-shell] {
     width: 0.875rem;
     height: 0.875rem;
   }
-  /* 悬停与行里的幽灵按钮 (新建、返回) 一致: --muted 底, 暗色半透明; 本项目 --accent 是深蓝, 不用。 */
+  /* 悬停与行里的幽灵按钮一致, 用 --accent 中性 hover 底。 */
   .window-controls button:hover,
   .window-controls button:focus-visible {
-    background: var(--muted);
+    background: var(--accent);
     color: var(--foreground);
-  }
-  html.dark .window-controls button:hover,
-  html.dark .window-controls button:focus-visible {
-    background: color-mix(in oklab, var(--muted) 50%, transparent);
   }
   .window-controls-dark button {
     color: #aab0bb;
   }
-  html .window-controls.window-controls-dark button:hover,
-  html .window-controls.window-controls-dark button:focus-visible {
+  .window-controls.window-controls-dark button:hover,
+  .window-controls.window-controls-dark button:focus-visible {
     background: rgb(255 255 255 / 0.1);
     color: white;
   }
-  html .window-controls button.window-close:hover,
-  html .window-controls button.window-close:focus-visible {
+  .window-controls button.window-close:hover,
+  .window-controls button.window-close:focus-visible {
     background: var(--destructive);
     color: white;
   }

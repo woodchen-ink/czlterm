@@ -143,7 +143,7 @@ export function LoginCard() {
   return (
     <div className="bg-card space-y-4 rounded-xl border p-5 shadow-xs">
       <div className="flex items-center gap-3">
-        <div className="bg-brand-soft text-brand-strong flex size-10 items-center justify-center rounded-lg">
+        <div className="bg-secondary text-foreground-muted flex size-10 items-center justify-center rounded-lg">
           <CloudIcon className="size-5" />
         </div>
         <div>

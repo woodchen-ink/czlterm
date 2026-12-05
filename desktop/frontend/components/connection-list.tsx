@@ -183,7 +183,7 @@ function ConnectionRow({
           className={cn(
             "mx-1 flex w-[calc(100%-0.5rem)] items-center gap-2 rounded-md px-2 py-1.5 text-left",
             indent && "pl-5",
-            selected ? "bg-brand-soft text-brand-strong" : "hover:bg-sidebar-accent/60",
+            selected ? "bg-brand-soft text-brand-strong" : "hover:bg-accent",
           )}
         >
           {c.osId ? (

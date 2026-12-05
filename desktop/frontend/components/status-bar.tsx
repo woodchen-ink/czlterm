@@ -97,7 +97,7 @@ export function StatusBar({
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            className="hover:bg-sidebar-accent/60 flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1 text-left"
+            className="hover:bg-accent flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1 text-left"
             aria-label={t("账号")}
           >
             <UserAvatar user={user} className="size-7 text-xs" />

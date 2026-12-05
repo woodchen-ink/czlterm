@@ -330,7 +330,7 @@ export function FileBrowser({ connId }: { connId: string }) {
                     data-path={e.path}
                     className={cn(
                       "cursor-default select-none",
-                      selectedSet.has(e.path) ? "bg-muted" : "hover:bg-muted/50",
+                      selectedSet.has(e.path) ? "bg-brand-soft" : "hover:bg-accent",
                       cutSet.has(e.path) && "opacity-50",
                     )}
                     onClick={(ev) => clickRow(e, ev)}
@@ -339,7 +339,7 @@ export function FileBrowser({ connId }: { connId: string }) {
                     <td className="px-3 py-1">
                       <span className="flex min-w-0 items-center gap-2">
                         {e.isDir ? (
-                          <FolderIcon className="text-accent size-4 shrink-0" />
+                          <FolderIcon className="text-chart-6 size-4 shrink-0" />
                         ) : (
                           <FileIcon className="text-muted-foreground size-4 shrink-0" />
                         )}

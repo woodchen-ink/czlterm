@@ -351,14 +351,14 @@ function Shell() {
             <Input className="h-7 pl-7 text-sm" placeholder={t("搜索")} value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           {keyBlocked && (
-            <div className="border-warning/40 bg-warning/10 mx-2 mb-1.5 flex items-start gap-2 rounded-md border px-2 py-1.5 text-xs">
+            <div className="border-warning-border bg-warning-soft mx-2 mb-1.5 flex items-start gap-2 rounded-md border px-2 py-1.5 text-xs">
               <ShieldAlertIcon className="text-warning mt-px size-3.5 shrink-0" />
               <span className="min-w-0 flex-1">
                 {cloud?.keyStatus === "locked"
                   ? t("这台电脑还没解锁端到端加密, 这里的修改暂时只存在本机。")
                   : t("还没开启端到端加密, 这里的修改只存在本机, 不会同步。")}
               </span>
-              <button type="button" className="text-brand-strong shrink-0 font-medium hover:underline" onClick={() => openSettings("sync")}>
+              <button type="button" className="text-link shrink-0 font-medium hover:underline" onClick={() => openSettings("sync")}>
                 {cloud?.keyStatus === "locked" ? t("去解锁") : t("去开启")}
               </button>
             </div>
@@ -385,7 +385,7 @@ function Shell() {
           {update?.release && (
             <button
               type="button"
-              className="bg-accent text-accent-foreground mx-2 mb-1 flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs disabled:opacity-70"
+              className="border-info-border bg-info-soft text-info mx-2 mb-1 flex items-center gap-2 rounded-md border px-2 py-1.5 text-left text-xs font-medium disabled:opacity-70"
               disabled={updater.installing}
               onClick={() => void updater.install()}
             >

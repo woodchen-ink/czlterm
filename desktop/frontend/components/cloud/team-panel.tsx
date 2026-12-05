@@ -265,7 +265,7 @@ function OrgView({
   return (
     <div className="space-y-6">
       <div className="bg-card flex flex-wrap items-center gap-3 rounded-xl border p-4 shadow-xs">
-        <div className="bg-brand-soft text-brand-strong flex size-10 items-center justify-center rounded-lg">
+        <div className="bg-secondary text-foreground-muted flex size-10 items-center justify-center rounded-lg">
           <UsersIcon className="size-5" />
         </div>
         <div className="min-w-0 flex-1">

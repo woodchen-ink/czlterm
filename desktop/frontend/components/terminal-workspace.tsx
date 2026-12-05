@@ -216,11 +216,11 @@ export function TerminalTabBar({ terms, detailLabel }: { terms: Terminals; detai
           >
             {tab.kind === "vnc" ? (
               <span title={tab.exited ? t("已断开") : t("已连接")}>
-                <MonitorIcon className={cn("size-3.5 shrink-0", tab.exited ? "text-muted-foreground/60" : "text-emerald-500")} />
+                <MonitorIcon className={cn("size-3.5 shrink-0", tab.exited ? "text-muted-foreground/60" : "text-success")} />
               </span>
             ) : (
               <span
-                className={cn("size-1.5 shrink-0 rounded-full", tab.exited ? "bg-muted-foreground/50" : "bg-emerald-500")}
+                className={cn("size-1.5 shrink-0 rounded-full", tab.exited ? "bg-muted-foreground/50" : "bg-success")}
                 title={tab.exited ? t("已断开") : t("已连接")}
               />
             )}

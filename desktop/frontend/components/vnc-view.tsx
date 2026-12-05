@@ -212,7 +212,7 @@ export function VNCView({
         )}
       >
         <span
-          className={cn("size-1.5 shrink-0 rounded-full", connected ? "bg-emerald-500" : "bg-white/30")}
+          className={cn("size-1.5 shrink-0 rounded-full", connected ? "bg-success" : "bg-white/30")}
           title={connected ? t("已连接") : t("已断开")}
         />
         <span className="min-w-0 flex-1 truncate" title={desktop || title}>

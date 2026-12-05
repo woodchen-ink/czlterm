@@ -188,7 +188,7 @@ export function ScriptsPage({
                     onClick={() => s.id !== saved.id && go({ kind: "select", script: s })}
                     className={cn(
                       "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm",
-                      s.id === saved.id ? "bg-sidebar-accent text-sidebar-accent-foreground" : "hover:bg-sidebar-accent/60",
+                      s.id === saved.id ? "bg-brand-soft text-brand-strong font-medium" : "hover:bg-accent",
                     )}
                   >
                     <FileCode2Icon className="text-muted-foreground size-4 shrink-0" />

@@ -76,10 +76,10 @@ export function Notice({
     <div
       className={cn(
         "flex items-center gap-3 rounded-lg border p-3 text-sm",
-        tone === "warning" ? "border-warning/40 bg-warning/10" : "border-brand/30 bg-brand-soft",
+        tone === "warning" ? "border-warning-border bg-warning-soft" : "border-info-border bg-info-soft",
       )}
     >
-      <Icon className={cn("size-4 shrink-0", tone === "warning" ? "text-warning" : "text-brand-strong")} />
+      <Icon className={cn("size-4 shrink-0", tone === "warning" ? "text-warning" : "text-info")} />
       {children}
     </div>
   );
@@ -109,7 +109,7 @@ export function LinkRow({
 }) {
   useLanguage();
   return (
-    <button type="button" onClick={onClick} className="hover:bg-accent/40 flex w-full items-center gap-3 px-3 py-2.5 text-left">
+    <button type="button" onClick={onClick} className="hover:bg-accent flex w-full items-center gap-3 px-3 py-2.5 text-left">
       <Icon className="text-muted-foreground size-4 shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium">{title}</span>

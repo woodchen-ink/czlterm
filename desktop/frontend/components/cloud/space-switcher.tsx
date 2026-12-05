@@ -35,7 +35,7 @@ export function SpaceSwitcher({ onManage }: { onManage: (tab: "account" | "teams
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="hover:bg-sidebar-accent/60 flex h-7 min-w-0 flex-1 items-center gap-2 rounded-md px-2 text-left"
+          className="hover:bg-accent flex h-7 min-w-0 flex-1 items-center gap-2 rounded-md px-2 text-left"
           aria-label={t("切换空间")}
           title={st?.text ?? t("只在这台电脑上, 不同步")}
         >

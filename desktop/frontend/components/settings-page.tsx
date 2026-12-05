@@ -130,7 +130,7 @@ export function SettingsPage({
               onClick={() => setTab(s.id)}
               className={cn(
                 "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm",
-                tab === s.id ? "bg-brand-soft text-brand-strong font-medium" : "hover:bg-sidebar-accent/60",
+                tab === s.id ? "bg-brand-soft text-brand-strong font-medium" : "hover:bg-accent",
               )}
             >
               <s.icon className="size-4" />
@@ -267,7 +267,7 @@ export function SettingsPage({
                           {t("仅用于获取服务器国家信息, 不会收集 IP, 查询源为")}{" "}
                           <button
                             type="button"
-                            className="text-primary underline-offset-2 hover:underline"
+                            className="text-link underline-offset-2 hover:underline"
                             onClick={(e) => {
                               e.preventDefault();
                               openExternal("https://ip.czl.net");

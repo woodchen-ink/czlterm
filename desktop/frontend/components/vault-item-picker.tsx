@@ -114,8 +114,8 @@ export function VaultItemPicker({
                 key={it.id}
                 type="button"
                 className={cn(
-                  "hover:bg-muted flex w-full flex-col rounded-md px-2 py-1.5 text-left",
-                  it.id === value && "bg-muted",
+                  "hover:bg-accent flex w-full flex-col rounded-md px-2 py-1.5 text-left",
+                  it.id === value && "bg-brand-soft hover:bg-brand-soft",
                 )}
                 onClick={() => {
                   onChange(it.id, it);

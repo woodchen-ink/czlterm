@@ -106,14 +106,14 @@ export function FileTextInput({
           spellCheck={false}
           autoComplete="off"
           placeholder={placeholder}
-          className={cn("czl-scroll max-h-48 font-mono text-xs wrap-anywhere transition-colors", dragging && "border-primary bg-primary/5 ring-primary/30 ring-2")}
+          className={cn("czl-scroll max-h-48 font-mono text-xs wrap-anywhere transition-colors", dragging && "border-brand bg-brand-soft ring-brand/30 ring-2")}
           onChange={(e) => {
             setFileName("");
             onChange(e.target.value);
           }}
         />
         {dragging && (
-          <div className="text-primary pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm font-medium">
+          <div className="text-brand-strong pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm font-medium">
             <FileUpIcon className="size-4" /> {t("松开即可读取文件")}
           </div>
         )}
